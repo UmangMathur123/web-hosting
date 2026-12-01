@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services & Pricing | Web Hosting</title>
+  <meta name="description" content="Choose from Basic, Premium, or Advance plans. Apply your coupon code for exclusive discounts."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <a href="index.html" class="nav-logo"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></a>
+    <div style="display:flex;align-items:center;gap:2.5rem;">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="contact.html"  class="nav-link">Contact Us</a>
+      <a href="about.html"    class="nav-link">About Us</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <button class="btn-ghost" onclick="document.getElementById('authModal').classList.add('open');document.body.style.overflow='hidden'">Login</button>
+      <button class="btn-primary" onclick="document.getElementById('authModal').classList.add('open');document.body.style.overflow='hidden'">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="padding:10rem 1.5rem 5rem;text-align:center;background:linear-gradient(135deg,#fff5f5 0%,#fff 50%,#fff8f0 100%);position:relative;overflow:hidden;">
+  <div class="hero-blob" style="width:500px;height:500px;background:radial-gradient(circle,#FF3B30,#FF7A00);top:-150px;right:-150px;opacity:0.12;"></div>
+  <div class="hero-blob" style="width:300px;height:300px;background:radial-gradient(circle,#FF7A00,#E4232C);bottom:-100px;left:-80px;opacity:0.1;animation-delay:4s;"></div>
+  <div style="position:relative;z-index:1;" data-aos="fade-up">
+    <div class="section-label">Pricing Plans</div>
+    <h1 class="section-title" style="margin-bottom:1rem;">Choose the Plan That Fits You</h1>
+    <p class="section-sub" style="margin:0 auto 2rem;">Transparent pricing, no hidden fees. Apply a valid coupon code below for exclusive savings.</p>
+
+    <!-- Coupon Input -->
+    <div class="coupon-input-wrap" style="margin:0 auto 1rem;">
+      <span style="font-size:1.1rem;">≡ƒÅ╖∩╕Å</span>
+      <input type="text" id="couponInput" placeholder="Enter coupon code" style="text-transform:uppercase;"/>
+      <button id="applyCouponBtn" class="btn-primary" style="padding:0.65rem 1.5rem;font-size:0.9rem;">Apply</button>
+    </div>
+    <div id="couponMsg" style="font-size:0.9rem;font-weight:600;min-height:1.4em;"></div>
+  </div>
+</section>
+
+<!-- Pricing Cards -->
+<section style="padding:4rem 1.5rem 6rem;background:#F7F7F8;">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;align-items:start;">
+
+    <!-- Basic -->
+    <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+      <div style="margin-bottom:1.5rem;">
+        <div style="display:inline-block;padding:0.3rem 0.9rem;background:rgba(0,0,0,0.06);border-radius:999px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;">Basic</div>
+        <div style="margin-bottom:0.5rem;">
+          <span class="price-main" id="price-basic">Γé╣1,499</span>
+          <span class="price-original" id="orig-basic" style="display:none;margin-left:0.5rem;"></span>
+          <span>/2 yr</span>
+        </div>
+        <div style="margin-bottom:0.25rem;min-height:2rem;">
+          <span class="price-discounted" id="discount-basic" style="display:none;font-size:2rem;"></span>
+          <span id="save-basic" style="display:none;margin-left:0.75rem;font-size:0.85rem;background:#dcfce7;color:#16a34a;padding:0.2rem 0.6rem;border-radius:999px;font-weight:700;"></span>
+        </div>
+        <p style="color:#555;font-size:0.9rem;">Apply a coupon to unlock savings</p>
+      </div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;">
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> 1 Core Service Package</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Standard Support (9amΓÇô6pm)</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> 50 GB NVMe Storage</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Free SSL Certificate</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;color:#aaa;"><span>Γ£ò</span> Priority Queue</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;color:#aaa;"><span>Γ£ò</span> Dedicated Account Manager</li>
+      </ul>
+      <button class="btn-outline" style="width:100%;justify-content:center;padding:0.9rem;" onclick="choosePlan('basic')">Choose Basic</button>
+    </div>
+
+    <!-- Premium (Popular) -->
+    <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+      <div class="ribbon">Most Popular</div>
+      <div style="margin-bottom:1.5rem;margin-top:0.5rem;">
+        <div style="display:inline-block;padding:0.3rem 0.9rem;background:linear-gradient(135deg,rgba(228,35,44,0.12),rgba(255,122,0,0.12));border-radius:999px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;color:#E4232C;">Premium</div>
+        <div style="margin-bottom:0.5rem;">
+          <span class="price-main" id="price-premium">Γé╣2,140</span>
+          <span class="price-original" id="orig-premium" style="display:none;margin-left:0.5rem;"></span>
+          <span>/2 yr</span>
+        </div>
+        <div style="margin-bottom:0.25rem;min-height:2rem;">
+          <span class="price-discounted" id="discount-premium" style="display:none;font-size:2rem;"></span>
+          <span id="save-premium" style="display:none;margin-left:0.75rem;font-size:0.85rem;background:#dcfce7;color:#16a34a;padding:0.2rem 0.6rem;border-radius:999px;font-weight:700;"></span>
+        </div>
+        <p style="color:#555;font-size:0.9rem;">Apply a coupon to unlock savings</p>
+      </div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;">
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Everything in Basic</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Priority 24/7 Support</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> 200 GB NVMe Storage</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Wildcard SSL + CDN</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Priority Queue Access</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;color:#aaa;"><span>Γ£ò</span> Dedicated Account Manager</li>
+      </ul>
+      <button class="btn-primary" style="width:100%;justify-content:center;padding:0.9rem;" onclick="choosePlan('premium')">Choose Premium</button>
+    </div>
+
+    <!-- Advance -->
+    <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+      <div style="margin-bottom:1.5rem;">
+        <div style="display:inline-block;padding:0.3rem 0.9rem;background:linear-gradient(135deg,rgba(228,35,44,0.08),rgba(255,122,0,0.08));border-radius:999px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;color:#E4232C;">Advance</div>
+        <div style="margin-bottom:0.5rem;">
+          <span class="price-main" id="price-advance">Γé╣3,900</span>
+          <span class="price-original" id="orig-advance" style="display:none;margin-left:0.5rem;"></span>
+          <span>/2 yr</span>
+        </div>
+        <div style="margin-bottom:0.25rem;min-height:2rem;">
+          <span class="price-discounted" id="discount-advance" style="display:none;font-size:2rem;"></span>
+          <span id="save-advance" style="display:none;margin-left:0.75rem;font-size:0.85rem;background:#dcfce7;color:#16a34a;padding:0.2rem 0.6rem;border-radius:999px;font-weight:700;"></span>
+        </div>
+        <p style="color:#555;font-size:0.9rem;">Apply a coupon to unlock savings</p>
+      </div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;">
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Everything in Premium</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Dedicated Account Manager</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Unlimited NVMe Storage</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Full Feature Suite</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> White-glove Onboarding</li>
+        <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.95rem;"><span style="color:#E4232C;font-weight:700;">Γ£ô</span> Custom SLA Agreement</li>
+      </ul>
+      <button class="btn-outline" style="width:100%;justify-content:center;padding:0.9rem;" onclick="choosePlan('advance')">Choose Advance</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Strip -->
+<section style="padding:5rem 1.5rem;background:#fff;">
+  <div style="max-width:760px;margin:0 auto;text-align:center;" data-aos="fade-up">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" style="margin-bottom:3rem;">Common Questions</h2>
+    <div style="display:flex;flex-direction:column;gap:1rem;text-align:left;">
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">What is web hosting and do I need it? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">Web hosting is a service that stores your website's files and makes them accessible to visitors anywhere in the world, 24/7. Every website on the internet ΓÇö from a blog to a large e-commerce store ΓÇö needs hosting. Without it, your site simply cannot go live.</p>
+      </details>
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">How fast will my website load on your servers? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">Our servers use NVMe SSD storage and are connected via premium tier-1 bandwidth networks. Most websites hosted with us achieve sub-500ms page load times. Premium and Advance plans also include a global CDN to serve your content from the nearest edge location worldwide.</p>
+      </details>
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Is my website data secure and backed up? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">Yes ΓÇö absolutely. All plans include free SSL certificates, DDoS protection, and malware scanning. We perform daily automated backups with 30-day retention so you can restore your site to any point in time. Your data is stored in geo-redundant data centres.</p>
+      </details>
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Can I upgrade or change my plan at any time? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">Absolutely! You can upgrade or downgrade your plan at any time directly from your dashboard. Billing is prorated automatically ΓÇö you only pay for what you use, with no downtime during the transition.</p>
+      </details>
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">What is your uptime guarantee? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">We back every plan with a 99.9% uptime SLA (Service Level Agreement). Our infrastructure uses fully redundant architecture ΓÇö if one component fails, traffic is instantly rerouted with zero interruption to your visitors.</p>
+      </details>
+      <details style="background:#F7F7F8;border-radius:1rem;padding:1.25rem 1.5rem;cursor:pointer;border:1px solid #eee;">
+        <summary style="font-weight:700;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">Do you offer a money-back guarantee? <span>Γû╝</span></summary>
+        <p style="margin-top:0.75rem;color:#555;line-height:1.7;">Yes. We offer a full 7-day money-back guarantee on all plans ΓÇö no questions asked. If you're not completely satisfied within the first 7 days, contact our support team and we'll process a 100% refund to your original payment method.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#1A1A1A;color:#ccc;padding:3rem 1.5rem 2rem;text-align:center;">
+  <div class="nav-logo" style="color:white;margin-bottom:1rem;display:block;font-size:1.4rem;"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></div>
+  <div style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <a href="index.html" class="footer-link">Home</a>
+    <a href="services.html" class="footer-link">Services</a>
+    <a href="about.html" class="footer-link">About</a>
+    <a href="contact.html" class="footer-link">Contact</a>`n    <a href="privacy.html" class="footer-link" style="color:#FF7A00;">Privacy</a>`n    <a href="terms.html" class="footer-link" style="color:#FF7A00;">Terms</a>
+  </div>
+  <p style="font-size:0.85rem;color:#555;">┬⌐ 2024 Web Hosting. All rights reserved.</p>
+</footer>
+
+<!-- ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ CHECKOUT MODAL ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box" style="max-width:520px;">
+    <button class="modal-close" onclick="closeCheckout()">Γ£ò</button>
+
+    <!-- Step 1: Form -->
+    <div id="checkoutStep1" class="checkout-step" style="padding:2rem;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.5rem;">Complete Your Order</h2>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:1.5rem;">Fill in your details to proceed</p>
+
+      <!-- Plan Summary -->
+      <div class="plan-summary-box" style="margin-bottom:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:700;" id="summaryPlanName">Premium Plan</div>
+            <div style="font-size:0.85rem;color:#16a34a;font-weight:600;" id="summaryCoupon"></div>
+          </div>
+          <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;color:#E4232C;" id="summaryPrice">Γé╣2,140</div>
+        </div>
+      </div>
+
+      <form id="checkoutForm" style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Rahul Sharma" required/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div>
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="rahul@example.com" required/>
+          </div>
+          <div>
+            <label class="form-label">Phone</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210" required/>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Business / Purpose</label>
+          <select class="form-input">
+            <option value="">Select oneΓÇª</option>
+            <option>E-Commerce Store</option>
+            <option>Portfolio / Blog</option>
+            <option>Corporate Website</option>
+            <option>SaaS Product</option>
+            <option>Agency</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;margin-top:0.5rem;">Proceed to Verification ΓåÆ</button>
+      </form>
+    </div>
+
+    <!-- Step 2: Payment (QR Scanner Only) -->
+    <div id="checkoutStepPayment" class="checkout-step" style="padding:2rem;text-align:center;display:none;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.5rem;">Pay via QR Code</h2>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:1.5rem;">Scan the QR code below using any UPI app to complete your payment.</p>
+      
+      <div style="background:#f9f9f9;padding:2rem;border-radius:1rem;border:1px solid #eee;display:inline-block;margin-bottom:1.5rem;">
+        <!-- The user is instructed to place their scanner image here named scanner.png -->
+        <img src="scanner.png" alt="Scan to Pay" style="width:200px;height:200px;object-fit:cover;border:1px solid #ccc;border-radius:0.5rem;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'><rect width=\'200\' height=\'200\' fill=\'%23eee\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%23888\'>scanner.png</text></svg>'"/>
+      </div>
+      
+      <button class="btn-primary" id="confirmQrPayment" style="width:100%;justify-content:center;padding:1rem;">I have completed the payment ΓåÆ</button>
+    </div>
+
+    <!-- Step 3: Success (Pending Admin Approval) -->
+    <div id="checkoutStep3" class="checkout-step" style="padding:3rem;text-align:center;display:none;">
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#AA771C);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1.5rem;box-shadow:0 10px 25px rgba(212,175,55,0.4);">ΓÅ│</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:0.5rem;">Payment Submitted!</h2>
+      <p style="color:#666;font-size:1rem;margin-bottom:2rem;line-height:1.6;">Your request has been sent to the Admin Panel for verification. Once approved, your plan will be activated in your dashboard.</p>
+      <a href="dashboard.html" class="btn-primary" style="background:#1A1A1A;color:white;text-decoration:none;padding:1rem 2rem;">Go to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal (shared) -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box" style="max-width:440px;">
+    <button class="modal-close" onclick="window.location.href='dashboard.html'">Γ£ò</button>
+    <div style="display:flex;border-bottom:1px solid #eee;">
+      <div class="auth-tab active" data-tab="loginPanel">Login</div>
+      <div class="auth-tab" data-tab="signupPanel">Sign Up</div>
+    </div>
+    <div id="loginPanel" style="padding:2rem;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:1.5rem;">Welcome Back ≡ƒæï</h2>
+      <form style="display:flex;flex-direction:column;gap:1rem;">
+        <div><label class="form-label">Email or Phone</label><input class="form-input" type="text" placeholder="john@example.com"/></div>
+        <div><label class="form-label">Password</label><input class="form-input" type="password" placeholder="ΓÇóΓÇóΓÇóΓÇóΓÇóΓÇóΓÇóΓÇó"/></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Login</button>
+      </form>
+    </div>
+    <div id="signupPanel" style="padding:2rem;display:none;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:1.5rem;">Create Account ≡ƒÜÇ</h2>
+      <form style="display:flex;flex-direction:column;gap:1rem;">
+        <div><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Rahul Sharma"/></div>
+        <div><label class="form-label">Email</label><input class="form-input" type="email" placeholder="rahul@example.com"/></div>
+        <div><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Min. 8 characters"/></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Sign Up</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import './main.js'
+  import { initCoupon, initCheckout, choosePlan } from './coupon.js'
+  import { initAuthModal, initOTP } from './modal.js'
+
+  initCoupon()
+  initCheckout()
+  initAuthModal()
+
+  window.choosePlan = choosePlan
+  window.closeCheckout = () => {
+    document.getElementById('checkoutModal').classList.remove('open')
+    document.body.style.overflow = ''
+  }
+</script>
+<script type="module" src="./chatbot.js"></script>`n</body>
+</html>
+
+

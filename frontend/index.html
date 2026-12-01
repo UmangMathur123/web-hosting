@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Hosting | Premium Business Solutions</title>
+  <meta name="description" content="Power your business with premium web hosting solutions — fast, reliable, and scalable."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <a href="index.html" class="nav-logo"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></a>
+    <div class="desktop-nav-links">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="contact.html"  class="nav-link">Contact Us</a>
+      <a href="about.html"    class="nav-link">About Us</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <button class="btn-ghost nav-auth-btn" onclick="document.getElementById('authModal').classList.add('open');document.body.style.overflow='hidden'">Login</button>
+      <button class="btn-primary nav-auth-btn" onclick="document.getElementById('authModal').classList.add('open');document.body.style.overflow='hidden'">Get Started</button>
+      <button id="menuBtn" class="hamburger-btn" aria-label="Open Menu">&#8942;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button id="mobileClose" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;font-size:2rem;cursor:pointer;color:#333;">✕</button>
+  <a href="index.html"    class="nav-link" style="font-size:1.8rem;">Home</a>
+  <a href="services.html" class="nav-link" style="font-size:1.8rem;">Services</a>
+  <a href="contact.html"  class="nav-link" style="font-size:1.8rem;">Contact Us</a>
+  <a href="about.html"    class="nav-link" style="font-size:1.8rem;">About Us</a>
+  <button class="btn-primary" onclick="document.getElementById('authModal').classList.add('open')">Get Started</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="hero-section" id="home">
+  <!-- Gradient blobs -->
+  <div class="hero-blob" style="width:600px;height:600px;background:radial-gradient(circle,#FF3B30,#FF7A00);top:-100px;right:-100px;animation-delay:0s;"></div>
+  <div class="hero-blob" style="width:400px;height:400px;background:radial-gradient(circle,#FF7A00,#E4232C);bottom:-80px;left:-80px;animation-delay:3s;"></div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%;position:relative;z-index:1;">
+    <!-- Text -->
+    <div data-aos="fade-right">
+      <div class="section-label">⚡ Premium Business Solutions</div>
+      <h1 style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.1;color:#1A1A1A;margin-bottom:1.5rem;">
+        Power Your Business<br/>with <span class="gradient-text" id="typewriterText">Premium Solutions</span><span class="typewriter-cursor">|</span>
+      </h1>
+      <p class="section-sub" style="margin-bottom:2.5rem;">
+        Blazing-fast delivery, ironclad reliability, and results that scale with your ambitions. Join thousands of businesses already growing with us.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="services.html" class="btn-primary" style="font-size:1rem;padding:1rem 2.25rem;">Explore Services</a>
+        <a href="contact.html"  class="btn-outline" style="font-size:1rem;padding:1rem 2.25rem;">Talk to Us</a>
+      </div>
+      <div style="display:flex;gap:2.5rem;margin-top:2.5rem;">
+        <div><div style="font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;" class="gradient-text">500+</div><div style="font-size:0.85rem;color:#666;">Happy Clients</div></div>
+        <div><div style="font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;" class="gradient-text">99.9%</div><div style="font-size:0.85rem;color:#666;">Satisfaction</div></div>
+        <div><div style="font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;" class="gradient-text">24/7</div><div style="font-size:0.85rem;color:#666;">Support</div></div>
+      </div>
+    </div>
+    <!-- Hero Image (Priyanka Pramanik) -->
+    <div data-aos="fade-left" style="position:relative;display:flex;justify-content:center;align-items:center;padding:2rem;">
+      <div style="position:relative;border-radius:2rem;background:linear-gradient(135deg,rgba(255,255,255,0.8),rgba(255,255,255,0.1));box-shadow:0 30px 60px rgba(228,35,44,0.1), 0 0 0 1px rgba(255,122,0,0.2);padding:1rem;">
+        <img src="./priyanka.png" alt="Priyanka Pramanik" style="width:100%;max-width:400px;height:auto;display:block;border-radius:1.5rem;"/>
+        
+        <!-- Premium Floating Badge -->
+        <div style="position:absolute;bottom:1.5rem;left:-2rem;background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:1rem 1.5rem;border-radius:1rem;box-shadow:0 20px 40px rgba(0,0,0,0.15);border:1px solid rgba(255,255,255,0.5);display:flex;align-items:center;gap:1rem;transform:translateY(0);animation:float 5s ease-in-out infinite;">
+          <div style="width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#E4232C,#FF7A00);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.2rem;box-shadow:0 5px 15px rgba(228,35,44,0.4);">P</div>
+          <div>
+            <div style="font-weight:800;font-family:'Sora',sans-serif;font-size:1.1rem;color:#1A1A1A;">Priyanka Pramanik</div>
+            <div style="font-size:0.8rem;color:#E4232C;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:0.1rem;">Founder & CEO</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Premium Glow Effect -->
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120%;height:120%;background:radial-gradient(circle,rgba(255,122,0,0.15) 0%,transparent 60%);filter:blur(40px);z-index:-1;pointer-events:none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════════════ -->
+<section style="padding:6rem 1.5rem;background:#F0F0F2;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:3.5rem;" data-aos="fade-up">
+      <div class="section-label">Why Us</div>
+      <h2 class="section-title">Why Businesses Choose Us</h2>
+      <p class="section-sub" style="margin:1rem auto 0;">We deliver premium-grade solutions with unmatched speed and reliability.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;">
+      <div class="glass-card tilt-card" style="padding:2rem;" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-icon">⚡</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.75rem;">Fast Delivery</h3>
+        <p style="color:#555;line-height:1.7;font-size:0.95rem;">Lightning-fast turnaround times — your projects delivered on schedule, every time.</p>
+      </div>
+      <div class="glass-card tilt-card" style="padding:2rem;" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon">🛡️</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.75rem;">Reliable & Secure</h3>
+        <p style="color:#555;line-height:1.7;font-size:0.95rem;">Enterprise-grade security with 99.9% uptime SLA. Your business never sleeps, neither do we.</p>
+      </div>
+      <div class="glass-card tilt-card" style="padding:2rem;" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon">📈</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.75rem;">Scalable Plans</h3>
+        <p style="color:#555;line-height:1.7;font-size:0.95rem;">Start small, grow big. Our infrastructure scales seamlessly with your business.</p>
+      </div>
+      <div class="glass-card tilt-card" style="padding:2rem;" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon">🎧</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.75rem;">24/7 Support</h3>
+        <p style="color:#555;line-height:1.7;font-size:0.95rem;">Real humans, always available. Get expert help instantly, any hour of any day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES PREVIEW
+════════════════════════════════════════════════ -->
+<section style="padding:6rem 1.5rem;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:3.5rem;" data-aos="fade-up">
+      <div class="section-label">Our Plans</div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;">
+      <!-- Basic -->
+      <div class="glass-card" style="padding:2rem;text-align:center;" data-aos="fade-up" data-aos-delay="0">
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.5rem;">Basic</h3>
+        <div class="price-main" style="font-size:2.2rem;margin:1rem 0;">₹1,499<span style="font-size:1rem;color:#888;font-weight:500;">/2 yr</span></div>
+        <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">Perfect for startups and individuals</p>
+        <button onclick="requireAuth('services.html')" class="btn-outline" style="width:100%;justify-content:center;border:none;background:rgba(228,35,44,0.1);color:#E4232C;padding:1rem;border-radius:0.75rem;cursor:pointer;font-weight:600;font-family:'Sora',sans-serif;">See Details</button>
+      </div>
+      <!-- Premium -->
+      <div class="glass-card" style="padding:2rem;text-align:center;position:relative;border:2px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#E4232C,#FF7A00) border-box;transform:translateY(-8px);box-shadow:0 24px 64px rgba(228,35,44,0.18);" data-aos="fade-up" data-aos-delay="100">
+        <div class="ribbon">Most Popular</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.5rem;">Premium</h3>
+        <div class="price-main" style="font-size:2.2rem;margin:1rem 0;">₹2,140<span style="font-size:1rem;color:#888;font-weight:500;">/2 yr</span></div>
+        <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">For growing businesses</p>
+        <button onclick="requireAuth('services.html')" class="btn-primary" style="width:100%;justify-content:center;border:none;padding:1rem;border-radius:0.75rem;cursor:pointer;font-weight:600;font-family:'Sora',sans-serif;">See Details</button>
+      </div>
+      <!-- Advance -->
+      <div class="glass-card" style="padding:2rem;text-align:center;" data-aos="fade-up" data-aos-delay="200">
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.5rem;">Advance</h3>
+        <div class="price-main" style="font-size:2.2rem;margin:1rem 0;">₹3,900<span style="font-size:1rem;color:#888;font-weight:500;">/2 yr</span></div>
+        <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">Full power for enterprises</p>
+        <button onclick="requireAuth('services.html')" class="btn-outline" style="width:100%;justify-content:center;border:none;background:rgba(228,35,44,0.1);color:#E4232C;padding:1rem;border-radius:0.75rem;cursor:pointer;font-weight:600;font-family:'Sora',sans-serif;">See Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     COUPON BANNER
+════════════════════════════════════════════════ -->
+<section class="coupon-banner" style="padding:5rem 1.5rem;text-align:center;background:linear-gradient(135deg,#111 0%,#000 100%);position:relative;overflow:hidden;border-top:1px solid #333;border-bottom:1px solid #333;" data-aos="fade-up">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at center, rgba(212,175,55,0.1) 0%, transparent 70%);"></div>
+  <div style="max-width:800px;margin:0 auto;position:relative;z-index:1;">
+    <div style="display:inline-block;padding:0.4rem 1.25rem;background:linear-gradient(135deg,#D4AF37,#AA771C);border-radius:999px;font-size:0.85rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#000;margin-bottom:1.5rem;box-shadow:0 4px 15px rgba(212,175,55,0.4);">💎 Monthly VIP Offer</div>
+    <h2 style="font-family:'Sora',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:1.5rem;line-height:1.3;">
+      Use code <span style="background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1px solid rgba(212,175,55,0.6);border-radius:0.5rem;padding:0.2em 0.5em;color:#D4AF37;text-shadow:0 0 15px rgba(212,175,55,0.6);letter-spacing:0.05em;display:inline-block;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.8);">WEBHOSTING001</span><br>and save ₹200 on every plan!
+    </h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:1.1rem;margin-bottom:2.5rem;font-weight:300;">Elevate your digital presence. Applicable instantly at checkout.</p>
+    <a href="services.html" class="btn-primary" style="background:linear-gradient(135deg,#D4AF37,#AA771C);color:#000;border:none;box-shadow:0 8px 30px rgba(212,175,55,0.25);font-weight:800;padding:1rem 2.5rem;font-size:1.1rem;">Claim VIP Discount &rarr;</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════ -->
+<section style="padding:6rem 1.5rem;background:#F0F0F2;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:3rem;" data-aos="fade-up">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="marquee-wrapper">
+      <div class="marquee-content">
+        <!-- FIRST SET OF 15 -->
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Outstanding service! Our website loads in milliseconds and we've had zero downtime. Best investment for our business."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#E4232C,#FF7A00);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rahul Sharma</div><div style="font-size:0.8rem;color:#888;">CEO, TechNova</div></div></div></div>
+        
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The Premium plan is worth every rupee. 24/7 support actually answered at 3 AM when we had an issue. Incredible!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#E4232C);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">P</div><div><div style="font-weight:700;font-size:0.95rem;">Priya Mehta</div><div style="font-size:0.8rem;color:#888;">Founder, StyleCraft</div></div></div></div>
+        
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Switched from 3 different providers. Web Hosting gives us everything in one place at a fraction of the cost."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1A1A1A,#555);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Arjun Patel</div><div style="font-size:0.8rem;color:#888;">CTO, GrowthHQ</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Lightning fast NVMe storage! Our e-commerce store's loading speed increased by 40% after migrating here."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rajesh Kumar</div><div style="font-size:0.8rem;color:#888;">E-com Director</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The drag and drop deploy makes updating our staging environments so easy. A life saver for our dev team!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">N</div><div><div style="font-weight:700;font-size:0.95rem;">Neha Gupta</div><div style="font-size:0.8rem;color:#888;">Lead Developer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Best hosting for WordPress hands down. Setup took 2 minutes and their SSL was automatically provisioned."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#a855f7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">V</div><div><div style="font-weight:700;font-size:0.95rem;">Vikram Singh</div><div style="font-size:0.8rem;color:#888;">Blogger</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"As an agency, we manage 20+ client sites. The dashboard and VIP support are absolute game-changers for us."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#db2777,#ec4899);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Ananya Desai</div><div style="font-size:0.8rem;color:#888;">Agency Owner</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Affordable, transparent pricing without the crazy renewal spikes you see elsewhere. Highly recommended."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f97316);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">M</div><div><div style="font-weight:700;font-size:0.95rem;">Manish Verma</div><div style="font-size:0.8rem;color:#888;">Freelancer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"I'm not a tech expert, but their UI is so intuitive I deployed my entire portfolio site without any help!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div><div><div style="font-weight:700;font-size:0.95rem;">Sneha Reddy</div><div style="font-size:0.8rem;color:#888;">Designer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The built-in CDN ensures my site loads instantly in the US and Europe. Global reach for a local price."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">K</div><div><div style="font-weight:700;font-size:0.95rem;">Karan Malhotra</div><div style="font-size:0.8rem;color:#888;">Digital Marketer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Impeccable uptime. We haven't dropped a single ping in 6 months of heavy traffic. Highly reliable."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#be123c,#e11d48);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Ritu Kapoor</div><div style="font-size:0.8rem;color:#888;">Operations Manager</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Their migration team handled our 50GB transfer seamlessly over the weekend with zero data loss."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Aditya Joshi</div><div style="font-size:0.8rem;color:#888;">IT Administrator</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"We use the Advance plan for our SaaS product. The dedicated account manager is a godsend for us."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">K</div><div><div style="font-weight:700;font-size:0.95rem;">Kavita Nair</div><div style="font-size:0.8rem;color:#888;">Startup Co-founder</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Simply the best. No hidden fees, great UI, and incredible performance metrics across the board."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#15803d,#22c55e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rohan Das</div><div style="font-size:0.8rem;color:#888;">Web Developer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Five stars! The free wildcard SSL alone saved us thousands. Moving here was our best decision this year."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div><div><div style="font-weight:700;font-size:0.95rem;">Simran Kaur</div><div style="font-size:0.8rem;color:#888;">E-commerce Owner</div></div></div></div>
+
+        <!-- DUPLICATE SET OF 15 FOR INFINITE LOOP -->
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Outstanding service! Our website loads in milliseconds and we've had zero downtime. Best investment for our business."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#E4232C,#FF7A00);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rahul Sharma</div><div style="font-size:0.8rem;color:#888;">CEO, TechNova</div></div></div></div>
+        
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The Premium plan is worth every rupee. 24/7 support actually answered at 3 AM when we had an issue. Incredible!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#E4232C);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">P</div><div><div style="font-weight:700;font-size:0.95rem;">Priya Mehta</div><div style="font-size:0.8rem;color:#888;">Founder, StyleCraft</div></div></div></div>
+        
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Switched from 3 different providers. Web Hosting gives us everything in one place at a fraction of the cost."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1A1A1A,#555);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Arjun Patel</div><div style="font-size:0.8rem;color:#888;">CTO, GrowthHQ</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Lightning fast NVMe storage! Our e-commerce store's loading speed increased by 40% after migrating here."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rajesh Kumar</div><div style="font-size:0.8rem;color:#888;">E-com Director</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The drag and drop deploy makes updating our staging environments so easy. A life saver for our dev team!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#22c55e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">N</div><div><div style="font-weight:700;font-size:0.95rem;">Neha Gupta</div><div style="font-size:0.8rem;color:#888;">Lead Developer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Best hosting for WordPress hands down. Setup took 2 minutes and their SSL was automatically provisioned."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#a855f7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">V</div><div><div style="font-weight:700;font-size:0.95rem;">Vikram Singh</div><div style="font-size:0.8rem;color:#888;">Blogger</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"As an agency, we manage 20+ client sites. The dashboard and VIP support are absolute game-changers for us."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#db2777,#ec4899);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Ananya Desai</div><div style="font-size:0.8rem;color:#888;">Agency Owner</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Affordable, transparent pricing without the crazy renewal spikes you see elsewhere. Highly recommended."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f97316);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">M</div><div><div style="font-weight:700;font-size:0.95rem;">Manish Verma</div><div style="font-size:0.8rem;color:#888;">Freelancer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"I'm not a tech expert, but their UI is so intuitive I deployed my entire portfolio site without any help!"</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div><div><div style="font-weight:700;font-size:0.95rem;">Sneha Reddy</div><div style="font-size:0.8rem;color:#888;">Designer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"The built-in CDN ensures my site loads instantly in the US and Europe. Global reach for a local price."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">K</div><div><div style="font-weight:700;font-size:0.95rem;">Karan Malhotra</div><div style="font-size:0.8rem;color:#888;">Digital Marketer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Impeccable uptime. We haven't dropped a single ping in 6 months of heavy traffic. Highly reliable."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#be123c,#e11d48);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Ritu Kapoor</div><div style="font-size:0.8rem;color:#888;">Operations Manager</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Their migration team handled our 50GB transfer seamlessly over the weekend with zero data loss."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">A</div><div><div style="font-weight:700;font-size:0.95rem;">Aditya Joshi</div><div style="font-size:0.8rem;color:#888;">IT Administrator</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"We use the Advance plan for our SaaS product. The dedicated account manager is a godsend for us."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0369a1,#0ea5e9);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">K</div><div><div style="font-weight:700;font-size:0.95rem;">Kavita Nair</div><div style="font-size:0.8rem;color:#888;">Startup Co-founder</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Simply the best. No hidden fees, great UI, and incredible performance metrics across the board."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#15803d,#22c55e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">R</div><div><div style="font-weight:700;font-size:0.95rem;">Rohan Das</div><div style="font-size:0.8rem;color:#888;">Web Developer</div></div></div></div>
+
+        <div class="glass-card" style="padding:2rem;"><div class="stars" style="color:#FF7A00;">★★★★★</div><p style="margin:1rem 0;color:#444;line-height:1.7;font-size:0.95rem;">"Five stars! The free wildcard SSL alone saved us thousands. Moving here was our best decision this year."</p><div style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div><div><div style="font-weight:700;font-size:0.95rem;">Simran Kaur</div><div style="font-size:0.8rem;color:#888;">E-commerce Owner</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════ -->
+<section style="padding:6rem 1.5rem;background:#fff;text-align:center;" data-aos="fade-up">
+  <div style="max-width:700px;margin:0 auto;">
+    <h2 class="section-title" style="margin-bottom:1rem;">Ready to Get Started?</h2>
+    <p class="section-sub" style="margin:0 auto 2.5rem;">Join 500+ businesses already scaling with our premium solutions. Start today — no setup fees.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="services.html" class="btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">Choose a Plan</a>
+      <a href="contact.html"  class="btn-outline" style="font-size:1.05rem;padding:1rem 2.5rem;">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer style="background:#1A1A1A;color:#ccc;padding:4rem 1.5rem 2rem;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;">
+    <div>
+      <div class="nav-logo" style="color:white;display:block;margin-bottom:1rem;font-size:1.6rem;"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></div>
+      <p style="font-size:0.9rem;line-height:1.7;color:#888;max-width:280px;">Premium web hosting and business solutions for modern enterprises. Fast, reliable, and scalable.</p>
+    </div>
+    <div>
+      <h4 style="color:white;font-family:'Sora',sans-serif;font-weight:700;margin-bottom:1.25rem;">Quick Links</h4>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <a href="index.html"    class="footer-link">Home</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="about.html"    class="footer-link">About Us</a>
+        <a href="contact.html"  class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4 style="color:white;font-family:'Sora',sans-serif;font-weight:700;margin-bottom:1.25rem;">Plans</h4>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <a href="services.html" class="footer-link">Basic — ₹1,499</a>
+        <a href="services.html" class="footer-link">Premium — ₹2,140</a>
+        <a href="services.html" class="footer-link">Advance — ₹3,900</a>
+      </div>
+    </div>
+    <div>
+      <h4 style="color:white;font-family:'Sora',sans-serif;font-weight:700;margin-bottom:1.25rem;">Contact</h4>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <a href="mailto:mathurumang845@gmail.com" class="footer-link" style="word-break:break-all;">📧 mathurumang845@gmail.com</a>
+        <span style="font-size:0.9rem;color:#888;">📍 Mumbai, India</span>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid #2a2a2a;padding-top:1.5rem;text-align:center;font-size:0.85rem;color:#666;">
+    © 2024 Web Hosting. All rights reserved.
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     AUTH MODAL (Login / Signup)
+════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box" style="max-width:440px;">
+    <button class="modal-close" onclick="document.getElementById('authModal').classList.remove('open');document.body.style.overflow=''">✕</button>
+    <!-- Tabs -->
+    <!-- No tabs anymore -->
+
+    <!-- Login Panel -->
+    <div id="loginPanel" class="auth-panel" style="padding:2rem;">
+      <div style="text-align:center;margin-bottom:1.75rem;">
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;">Welcome Back 👋</h2>
+        <p style="color:#888;font-size:0.9rem;margin-top:0.4rem;">Sign in to your account</p>
+      </div>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:1.1rem;">
+        <div>
+          <label class="form-label">Email</label>
+          <input class="form-input" type="text" placeholder="john@example.com" required/>
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" required/>
+        </div>
+        <div style="text-align:right;"><a href="#" style="font-size:0.85rem;color:#E4232C;text-decoration:none;font-weight:600;" id="forgotLink">Forgot Password?</a></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Login</button>
+        <div style="text-align:center;margin-top:1rem;font-size:0.9rem;color:#666;">
+          Don't have an account? <a href="#" class="auth-tab" data-tab="signupPanel" style="color:#E4232C;font-weight:600;text-decoration:none;">Sign Up</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Signup Panel -->
+    <div id="signupPanel" class="auth-panel" style="padding:2rem;display:none;">
+      <div style="text-align:center;margin-bottom:1.75rem;">
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;">Create Account 🚀</h2>
+        <p style="color:#888;font-size:0.9rem;margin-top:0.4rem;">Start your premium journey</p>
+      </div>
+      <form id="signupForm" style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Rahul Sharma" required/>
+        </div>
+        <div>
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="rahul@example.com" required/>
+        </div>
+        <div>
+          <label class="form-label">Phone</label>
+          <input class="form-input" type="tel" placeholder="+91 98765 43210" required/>
+        </div>
+        <div>
+          <label class="form-label">Create Password</label>
+          <input class="form-input" type="password" placeholder="Min. 8 characters" required/>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Register Done</button>
+        <div style="text-align:center;margin-top:1rem;font-size:0.9rem;color:#666;">
+          Already have an account? <a href="#" class="auth-tab active" data-tab="loginPanel" style="color:#E4232C;font-weight:600;text-decoration:none;">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- OTP Panel (hidden initially) -->
+    <div id="otpPanel" style="padding:2rem;display:none;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#E4232C,#FF7A00);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1.25rem;">🔐</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:0.5rem;">Verify Your Identity</h2>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:2rem;">Enter the 6-digit code sent to your email/phone</p>
+
+      <div class="otp-container" id="authOtpContainer" style="position:relative;">
+        <!-- OTP boxes injected by JS -->
+      </div>
+
+
+      <button class="btn-primary" id="otpVerifyBtn" style="width:100%;justify-content:center;padding:1rem;margin-top:2rem;opacity:0.5;cursor:not-allowed;" disabled>
+        Verify &amp; Continue →
+      </button>
+      <div style="margin-top:1rem;font-size:0.85rem;color:#888;">
+        Didn't receive it? <button id="resendOtpBtn" style="background:none;border:none;color:#E4232C;cursor:pointer;font-weight:600;font-size:0.85rem;">Resend</button> <span id="resendTimer" style="color:#aaa;"></span>
+      </div>
+    </div>
+
+    <!-- Success Panel -->
+    <div id="authSuccess" style="padding:2.5rem;display:none;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">🎉</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:1rem;">Account Created!</h2>
+      <p style="color:#666;margin-bottom:1.5rem;font-size:0.9rem;">Take a screenshot of your details below for your records.</p>
+      
+      <div style="background:#f9f9f9;padding:1.5rem;border-radius:1rem;border:1px dashed #ccc;text-align:left;margin-bottom:2rem;">
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Name:</strong> <span id="successName" style="color:#E4232C;font-weight:600;"></span></div>
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Email:</strong> <span id="successEmail" style="color:#E4232C;font-weight:600;"></span></div>
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Phone:</strong> <span id="successPhone" style="color:#E4232C;font-weight:600;"></span></div>
+        <div><strong style="color:#333;">Password:</strong> <span id="successPass" style="color:#E4232C;font-weight:600;"></span></div>
+      </div>
+
+      <button class="btn-primary" id="authSuccessContinue" style="width:100%;justify-content:center;padding:1rem;">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import './main.js'
+  import { initAuthModal, initOTP, openModal } from './modal.js'
+
+  initAuthModal()
+
+  // Auth form → OTP
+  function goToOtp(panelId) {
+    document.querySelectorAll('.auth-panel,[id$="Panel"]').forEach(p => p.style.display = 'none')
+    document.getElementById('otpPanel').style.display = 'block'
+    // Build OTP boxes
+    const container = document.getElementById('authOtpContainer')
+    container.innerHTML = Array.from({length:6}, (_,i) => `
+      <div class="otp-box" id="abox${i}">
+        <div class="otp-digit" id="adigit${i}"></div>
+        <input class="otp-hidden-input" type="text" inputmode="numeric" maxlength="1"/>
+      </div>`).join('')
+
+    initOTP('authOtpContainer', () => {
+      document.getElementById('otpPanel').style.display = 'none'
+      document.getElementById('authSuccess').style.display = 'block'
+    })
+  }
+
+
+
+  // Show menuBtn on mobile
+  const menuBtn = document.getElementById('menuBtn')
+  if (window.innerWidth < 768 && menuBtn) menuBtn.style.display = 'block'
+  window.addEventListener('resize', () => {
+    if (menuBtn) menuBtn.style.display = window.innerWidth < 768 ? 'block' : 'none'
+  })
+
+  // ─── TYPEWRITER EFFECT ──────────────────────────────────────
+  const words = ['Premium Solutions', 'Lightning Speed', 'Unmatched Security', '99.9% Uptime', '24/7 Support'];
+  let i = 0;
+  let j = 0;
+  let currentWord = '';
+  let isDeleting = false;
+  const twElement = document.getElementById('typewriterText');
+
+  function typeWriter() {
+    if (!twElement) return;
+    const current = words[i % words.length];
+    
+    if (isDeleting) {
+      currentWord = current.substring(0, j - 1);
+      j--;
+    } else {
+      currentWord = current.substring(0, j + 1);
+      j++;
+    }
+
+    twElement.textContent = currentWord;
+
+    let typeSpeed = isDeleting ? 30 : 80;
+
+    if (!isDeleting && j === current.length) {
+      typeSpeed = 2500; // Pause at end of word
+      isDeleting = true;
+    } else if (isDeleting && j === 0) {
+      isDeleting = false;
+      i++;
+      typeSpeed = 500; // Pause before typing next word
+    }
+
+    setTimeout(typeWriter, typeSpeed);
+  }
+
+  if (twElement) {
+    // Start with the text already there, so we delay, then delete
+    j = words[0].length;
+    currentWord = words[0];
+    isDeleting = true;
+    setTimeout(typeWriter, 2500);
+  }
+
+  // Expose requireAuth globally
+  window.requireAuth = function(url) {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      window.location.href = url;
+    } else {
+      localStorage.setItem('redirectAfterAuth', url);
+      openModal('authModal');
+    }
+  };
+
+</script>
+<script type="module" src="./chatbot.js"></script>
+</body>
+</html>

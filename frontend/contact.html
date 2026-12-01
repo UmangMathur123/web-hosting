@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Web Hosting</title>
+  <meta name="description" content="Get in touch with our team. We're available 24/7 to help you grow."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <a href="index.html" class="nav-logo"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></a>
+    <div style="display:flex;align-items:center;gap:2.5rem;">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="contact.html"  class="nav-link">Contact Us</a>
+      <a href="about.html"    class="nav-link">About Us</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <button class="btn-ghost" onclick="document.getElementById('authModal').classList.add('open');document.body.style.overflow='hidden'">Login</button>
+      <a href="services.html" class="btn-primary">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section style="padding:10rem 1.5rem 4rem;text-align:center;background:linear-gradient(135deg,#fff5f5 0%,#fff 60%,#fff8f0 100%);position:relative;overflow:hidden;">
+  <div class="hero-blob" style="width:400px;height:400px;background:radial-gradient(circle,#FF3B30,#FF7A00);top:-120px;right:-100px;opacity:0.1;"></div>
+  <div data-aos="fade-up" style="position:relative;z-index:1;">
+    <div class="section-label">Get In Touch</div>
+    <h1 class="section-title" style="margin-bottom:1rem;">We'd Love to Hear from You</h1>
+    <p class="section-sub" style="margin:0 auto;">Our team is available 24/7. Drop us a message and we'll get back to you within minutes.</p>
+  </div>
+</section>
+
+<!-- Contact Main -->
+<section style="padding:5rem 1.5rem;background:#F7F7F8;">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start;">
+
+    <!-- Left: Info Cards -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem;" data-aos="fade-right">
+      <div class="glass-card" style="padding:2rem;display:flex;align-items:flex-start;gap:1.25rem;">
+        <div class="contact-icon-wrap">📧</div>
+        <div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">Email Us</h3>
+          <p style="color:#555;font-size:0.9rem;margin-bottom:0.5rem;">We reply within 1 hour</p>
+          <a href="mailto:mathurumang845@gmail.com" style="color:#E4232C;font-weight:600;font-size:0.95rem;text-decoration:none;word-break:break-all;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">mathurumang845@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding:2rem;display:flex;align-items:flex-start;gap:1.25rem;">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">Visit Us</h3>
+          <p style="color:#555;font-size:0.9rem;margin-bottom:0.25rem;">Web Hosting HQ</p>
+          <p style="color:#777;font-size:0.9rem;">Level 12, BKC Tower, Mumbai — 400051</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: Contact Form -->
+    <div data-aos="fade-left">
+      <div class="glass-card" style="padding:2.5rem;">
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.5rem;">Send us a Message</h2>
+        <p style="color:#888;font-size:0.9rem;margin-bottom:2rem;">Fill out the form and a specialist will contact you within 60 minutes.</p>
+
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div>
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" placeholder="Rahul" required/>
+            </div>
+            <div>
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" placeholder="Sharma" required/>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="rahul@example.com" required/>
+          </div>
+          <div>
+            <label class="form-label">Phone (Optional)</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210"/>
+          </div>
+          <div>
+            <label class="form-label">Subject</label>
+            <select class="form-input">
+              <option value="">Choose a topic…</option>
+              <option>General Inquiry</option>
+              <option>Plan Upgrade</option>
+              <option>Technical Support</option>
+              <option>Billing Question</option>
+              <option>Partnership</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Your Message</label>
+            <textarea class="form-input" rows="5" placeholder="Tell us what you need help with…" required style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1.1rem;font-size:1rem;margin-top:0.5rem;">
+            Send Message 🚀
+          </button>
+        </form>
+
+        <!-- Success message (hidden) -->
+        <div id="contactSuccess" style="display:none;text-align:center;padding:2rem 0;">
+          <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+          <h3 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:0.5rem;">Message Sent!</h3>
+          <p style="color:#666;">We'll get back to you within 60 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer style="background:#1A1A1A;color:#ccc;padding:3rem 1.5rem 2rem;text-align:center;">
+  <div class="nav-logo" style="color:white;margin-bottom:1rem;display:block;font-size:1.4rem;"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></div>
+  <div style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <a href="index.html" class="footer-link">Home</a>
+    <a href="services.html" class="footer-link">Services</a>
+    <a href="about.html" class="footer-link">About</a>
+    <a href="contact.html" class="footer-link">Contact</a>`n    <a href="privacy.html" class="footer-link" style="color:#FF7A00;">Privacy</a>`n    <a href="terms.html" class="footer-link" style="color:#FF7A00;">Terms</a>
+  </div>
+  <p style="font-size:0.85rem;color:#555;">© 2024 Web Hosting. All rights reserved.</p>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box" style="max-width:440px;">
+    <button class="modal-close" onclick="document.getElementById('authModal').classList.remove('open');document.body.style.overflow=''">✕</button>
+    <!-- Tabs -->
+    <!-- No tabs anymore -->
+
+    <!-- Login Panel -->
+    <div id="loginPanel" class="auth-panel" style="padding:2rem;">
+      <div style="text-align:center;margin-bottom:1.75rem;">
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;">Welcome Back 👋</h2>
+        <p style="color:#888;font-size:0.9rem;margin-top:0.4rem;">Sign in to your account</p>
+      </div>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:1.1rem;">
+        <div>
+          <label class="form-label">Email</label>
+          <input class="form-input" type="text" placeholder="john@example.com" required/>
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" required/>
+        </div>
+        <div style="text-align:right;"><a href="#" style="font-size:0.85rem;color:#E4232C;text-decoration:none;font-weight:600;" id="forgotLink">Forgot Password?</a></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Login</button>
+        <div style="text-align:center;margin-top:1rem;font-size:0.9rem;color:#666;">
+          Don't have an account? <a href="#" class="auth-tab" data-tab="signupPanel" style="color:#E4232C;font-weight:600;text-decoration:none;">Sign Up</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Signup Panel -->
+    <div id="signupPanel" class="auth-panel" style="padding:2rem;display:none;">
+      <div style="text-align:center;margin-bottom:1.75rem;">
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;">Create Account 🚀</h2>
+        <p style="color:#888;font-size:0.9rem;margin-top:0.4rem;">Start your premium journey</p>
+      </div>
+      <form id="signupForm" style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Rahul Sharma" required/>
+        </div>
+        <div>
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="rahul@example.com" required/>
+        </div>
+        <div>
+          <label class="form-label">Phone</label>
+          <input class="form-input" type="tel" placeholder="+91 98765 43210" required/>
+        </div>
+        <div>
+          <label class="form-label">Create Password</label>
+          <input class="form-input" type="password" placeholder="Min. 8 characters" required/>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:1rem;">Register Done</button>
+        <div style="text-align:center;margin-top:1rem;font-size:0.9rem;color:#666;">
+          Already have an account? <a href="#" class="auth-tab active" data-tab="loginPanel" style="color:#E4232C;font-weight:600;text-decoration:none;">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- OTP Panel (hidden initially) -->
+    <div id="otpPanel" style="padding:2rem;display:none;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#E4232C,#FF7A00);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1.25rem;">🔐</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:0.5rem;">Verify Your Identity</h2>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:2rem;">Enter the 6-digit code sent to your email/phone</p>
+
+      <div class="otp-container" id="authOtpContainer" style="position:relative;">
+        <!-- OTP boxes injected by JS -->
+      </div>
+
+
+      <button class="btn-primary" id="otpVerifyBtn" style="width:100%;justify-content:center;padding:1rem;margin-top:2rem;opacity:0.5;cursor:not-allowed;" disabled>
+        Verify &amp; Continue →
+      </button>
+      <div style="margin-top:1rem;font-size:0.85rem;color:#888;">
+        Didn't receive it? <button id="resendOtpBtn" style="background:none;border:none;color:#E4232C;cursor:pointer;font-weight:600;font-size:0.85rem;">Resend</button> <span id="resendTimer" style="color:#aaa;"></span>
+      </div>
+    </div>
+
+    <!-- Success Panel -->
+    <div id="authSuccess" style="padding:2.5rem;display:none;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">🎉</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:1rem;">Account Created!</h2>
+      <p style="color:#666;margin-bottom:1.5rem;font-size:0.9rem;">Take a screenshot of your details below for your records.</p>
+      
+      <div style="background:#f9f9f9;padding:1.5rem;border-radius:1rem;border:1px dashed #ccc;text-align:left;margin-bottom:2rem;">
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Name:</strong> <span id="successName" style="color:#E4232C;font-weight:600;"></span></div>
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Email:</strong> <span id="successEmail" style="color:#E4232C;font-weight:600;"></span></div>
+        <div style="margin-bottom:0.5rem;"><strong style="color:#333;">Phone:</strong> <span id="successPhone" style="color:#E4232C;font-weight:600;"></span></div>
+        <div><strong style="color:#333;">Password:</strong> <span id="successPass" style="color:#E4232C;font-weight:600;"></span></div>
+      </div>
+
+      <button class="btn-primary" id="authSuccessContinue" style="width:100%;justify-content:center;padding:1rem;">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import './main.js'
+  import { initAuthModal } from './modal.js'
+  initAuthModal()
+  import { API_URL } from './config.js'
+
+  document.getElementById('contactForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const btn = form.querySelector('button[type="submit"]');
+    const oldText = btn.innerHTML;
+    btn.innerHTML = 'Sending... ⏳';
+    btn.disabled = true;
+
+    const inputs = form.querySelectorAll('input, textarea');
+    const payload = {
+      name: inputs[0].value,
+      email: inputs[1].value,
+      subject: inputs[2].value,
+      message: inputs[3].value
+    };
+
+    try {
+      const res = await fetch(`${API_URL}/queries/submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      
+      if (data.success) {
+        const success = document.getElementById('contactSuccess');
+        form.style.display = 'none';
+        success.style.display = 'block';
+      } else {
+        alert(data.error || 'Failed to send message.');
+      }
+    } catch (err) {
+      alert('Server error. Is the Node.js backend running?');
+    } finally {
+      btn.innerHTML = oldText;
+      btn.disabled = false;
+    }
+  });
+</script>
+<script type="module" src="./chatbot.js"></script>`n</body>
+</html>
+
+
+

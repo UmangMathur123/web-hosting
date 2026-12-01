@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | Web Hosting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<div class="dashboard-layout">
+  <!-- ═══════════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════════════ -->
+  <aside class="dashboard-sidebar">
+    <div>
+      <a href="index.html" class="nav-logo" style="text-decoration:none;"><img src="./logo.jpg" style="height:32px; border-radius:6px; vertical-align:middle; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"><div><span>W</span>eb Hosting</div></a>
+      <div style="font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;padding-left:0.25rem;">Dashboard</div>
+      <nav class="sidebar-menu">
+        <a href="#" class="sidebar-link active" data-target="profilePanel">
+          <span style="font-size:1.2rem;">👤</span> Profile Settings
+        </a>
+        <a href="#" class="sidebar-link" data-target="planPanel">
+          <span style="font-size:1.2rem;">⭐</span> My Plan
+        </a>
+        <a href="#" class="sidebar-link" data-target="websitesPanel">
+          <span style="font-size:1.2rem;">🌐</span> Hosted Websites
+        </a>
+        <a href="#" class="sidebar-link" data-target="walletPanel">
+          <span style="font-size:1.2rem;">💰</span> Wallet & Referrals
+        </a>
+      </nav>
+    </div>
+    
+    <div style="margin-top:auto;">
+      <a href="index.html" class="sidebar-link" style="color:#FF3B30;">
+        <span style="font-size:1.2rem;">🚪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════ -->
+  <main class="dashboard-main">
+    
+    <!-- PANEL 1: Profile Settings -->
+    <div id="profilePanel" class="dashboard-panel active">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Profile Settings</h1>
+        <p class="dashboard-sub">Manage your personal information and security.</p>
+      </div>
+      
+      <div class="glass-card" style="padding:2.5rem;max-width:800px;">
+        <form id="profileForm">
+          <div class="profile-avatar-wrap">
+            <div id="profileAvatar" class="profile-avatar" style="background-size:cover;background-position:center;">RS</div>
+            <div>
+              <input type="file" id="profilePicInput" accept="image/*" style="display:none;" />
+              <button type="button" class="btn-outline" style="padding:0.5rem 1rem;font-size:0.85rem;margin-bottom:0.4rem;" onclick="document.getElementById('profilePicInput').click()">Upload New Photo</button>
+              <p style="color:#888;font-size:0.8rem;">JPG, GIF or PNG. Uploads securely to Cloudinary.</p>
+              <div id="uploadStatus" style="font-size:0.8rem;color:#E4232C;margin-top:0.25rem;"></div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div>
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" value="Rahul Sharma" required/>
+            </div>
+            <div>
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" value="rahul@example.com" disabled style="background:#f5f5f5;cursor:not-allowed;"/>
+            </div>
+            <div>
+              <label class="form-label">Mobile Number</label>
+              <input class="form-input" type="tel" value="+91 98765 43210" required/>
+            </div>
+            <div>
+              <label class="form-label">Address / Location</label>
+              <input class="form-input" type="text" value="Mumbai, India"/>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;margin:1.5rem 0 1rem;border-bottom:1px solid #eee;padding-bottom:0.5rem;">Security</h3>
+            </div>
+            <div>
+              <label class="form-label">Current Password</label>
+              <input class="form-input" type="password" placeholder="••••••••"/>
+            </div>
+            <div>
+              <label class="form-label">New Password</label>
+              <input class="form-input" type="password" placeholder="Leave blank to keep same"/>
+            </div>
+          </div>
+          
+          <div style="margin-top:2rem;text-align:right;">
+            <button type="submit" class="btn-primary" style="padding:0.8rem 2rem;">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PANEL 2: My Plan -->
+    <div id="planPanel" class="dashboard-panel">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Subscription</h1>
+        <p class="dashboard-sub">View your current active hosting plan details.</p>
+      </div>
+
+      <!-- Pending Admin Approval State -->
+      <div id="pendingPlanState" class="glass-card" style="padding:4rem 2rem;max-width:800px;text-align:center;border:2px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#D4AF37,#AA771C) border-box;display:none;">
+        <div style="font-size:4rem;margin-bottom:1rem;">⏳</div>
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:0.5rem;color:#1A1A1A;">Verification in Progress</h2>
+        <p style="color:#666;font-size:1rem;margin-bottom:2rem;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto;">Your recent payment via QR Scanner has been sent to our administration team. Once your payment is verified, your hosting plan will automatically activate here.</p>
+        <div style="display:inline-block;padding:0.75rem 1.5rem;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(170,119,28,0.1));border-radius:999px;font-weight:700;color:#AA771C;border:1px solid rgba(212,175,55,0.3);">
+          Status: Pending Admin Approval
+        </div>
+      </div>
+
+      <!-- Rejected Admin Approval State -->
+      <div id="rejectedPlanState" class="glass-card" style="padding:4rem 2rem;max-width:800px;text-align:center;border:2px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#ef4444,#dc2626) border-box;display:none;">
+        <div style="font-size:4rem;margin-bottom:1rem;">❌</div>
+        <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:0.5rem;color:#1A1A1A;">Payment Rejected</h2>
+        <p style="color:#666;font-size:1rem;margin-bottom:2rem;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto;">Our administration team was unable to verify your recent payment via the QR Scanner. Please try purchasing again or contact support for assistance.</p>
+        <button class="btn-primary" onclick="window.location.href='services.html'" style="padding:0.75rem 2rem;border-radius:999px;">Try Again</button>
+      </div>
+
+      <!-- Active Plan State -->
+      <div id="activePlanState" class="glass-card" style="padding:2.5rem;max-width:800px;border:2px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#E4232C,#FF7A00) border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;">
+          <div>
+            <div style="display:inline-block;padding:0.3rem 0.9rem;background:linear-gradient(135deg,rgba(228,35,44,0.12),rgba(255,122,0,0.12));border-radius:999px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#E4232C;margin-bottom:0.5rem;">Active Plan</div>
+            <h2 id="dashboardPlanName" style="font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;margin-bottom:0.25rem;">Premium Plan</h2>
+            <p style="color:#666;">Renews in 2 Years</p>
+          </div>
+          <div style="text-align:right;">
+            <div id="dashboardPlanPrice" style="font-family:'Sora',sans-serif;font-weight:800;font-size:2.2rem;color:#1A1A1A;">₹2,140<span style="font-size:1rem;color:#888;">/2 yr</span></div>
+            <button class="btn-outline" style="padding:0.5rem 1rem;font-size:0.85rem;margin-top:0.5rem;" onclick="window.location.href='services.html'">Upgrade Plan</button>
+          </div>
+        </div>
+
+        <div style="background:#f9f9fa;border-radius:1rem;padding:1.5rem;">
+          <h3 style="font-weight:700;margin-bottom:1rem;font-size:1.1rem;">Plan Usage Limits</h3>
+          
+          <div style="margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.9rem;">
+              <span style="font-weight:600;">Hosted Websites</span>
+              <span id="currentPlanSites">0 / 5 Websites Hosted</span>
+            </div>
+            <div style="height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:0%;background:linear-gradient(135deg,#E4232C,#FF7A00);"></div>
+            </div>
+          </div>
+          
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.9rem;">
+              <span style="font-weight:600;">Storage</span>
+              <span>Unlimited NVMe</span>
+            </div>
+            <div style="height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:100%;background:linear-gradient(135deg,#E4232C,#FF7A00);"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Hosted Websites -->
+    <div id="websitesPanel" class="dashboard-panel">
+      <div class="dashboard-header" style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div>
+          <h1 class="dashboard-title">Hosted Websites</h1>
+          <p class="dashboard-sub">Manage and deploy your web applications.</p>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('uploadModal').classList.add('open');document.body.style.overflow='hidden'">
+          + Add Website
+        </button>
+      </div>
+
+      <div id="websiteList" style="max-width:900px;">
+        <!-- Injected via JS -->
+      </div>
+      
+      <div id="emptyWebsites" style="text-align:center;padding:5rem 2rem;background:white;border-radius:1.25rem;border:1px dashed #ccc;max-width:900px;">
+        <div style="font-size:3rem;margin-bottom:1rem;">📂</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.5rem;">No websites deployed yet</h3>
+        <p style="color:#666;margin-bottom:1.5rem;">Upload your first .zip file to get your website online instantly.</p>
+        <button class="btn-primary" onclick="document.getElementById('uploadModal').classList.add('open');document.body.style.overflow='hidden'">Deploy Now</button>
+      </div>
+
+    </div>
+
+    <!-- PANEL 4: Wallet & Referrals -->
+    <div id="walletPanel" class="dashboard-panel">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">My Wallet & Referrals</h1>
+        <p class="dashboard-sub">Earn ₹200 for every friend who buys hosting using your link!</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:900px;">
+        
+        <!-- Referral Box -->
+        <div class="glass-card" style="padding:2.5rem;background:linear-gradient(135deg,rgba(228,35,44,0.03),rgba(255,122,0,0.03));border:1px solid rgba(228,35,44,0.15);">
+          <div style="font-size:3rem;margin-bottom:1rem;">🎁</div>
+          <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.5rem;">Your Referral Link</h2>
+          <p style="color:#666;font-size:0.9rem;margin-bottom:1.5rem;line-height:1.6;">Share this link with your friends. When they buy any hosting plan, they get the best deal and <strong>you get ₹200 instantly credited</strong> to your wallet!</p>
+          
+          <label class="form-label">Copy & Share</label>
+          <div style="display:flex;gap:0.5rem;">
+            <input class="form-input" type="text" id="refLinkInput" value="https://webhosting.com/?ref=user8892" readonly style="background:#f5f5f5;font-family:monospace;"/>
+            <button class="btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('refLinkInput').value); alert('Link copied to clipboard!');" style="padding:0 1.5rem;">Copy</button>
+          </div>
+        </div>
+
+        <!-- Wallet Box -->
+        <div class="glass-card" style="padding:2.5rem;border:2px solid transparent;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#D4AF37,#AA771C) border-box;">
+          <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;color:#888;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Available Balance</h2>
+          <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:3.5rem;color:#1A1A1A;margin-bottom:1rem;background:linear-gradient(135deg,#D4AF37,#AA771C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;" id="walletBalance">₹600</div>
+          <p style="color:#666;font-size:0.9rem;margin-bottom:2rem;font-weight:500;">Earned from 3 successful referrals.</p>
+
+          <form id="withdrawForm" style="display:flex;flex-direction:column;gap:1rem;background:#f9f9fa;padding:1.5rem;border-radius:1rem;">
+            <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;">Withdraw Funds</h3>
+            <div>
+              <label class="form-label">Account Holder Name</label>
+              <input class="form-input" type="text" placeholder="e.g. Rahul Sharma" required/>
+            </div>
+            <div>
+              <label class="form-label">UPI ID</label>
+              <input class="form-input" type="text" placeholder="e.g. rahul@okicici" required/>
+            </div>
+            <button type="submit" class="btn-primary" style="background:linear-gradient(135deg,#D4AF37,#AA771C);color:black;width:100%;justify-content:center;padding:1rem;margin-top:0.5rem;box-shadow:0 4px 15px rgba(212,175,55,0.3);">
+              Withdraw to Bank 🏦
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ADD WEBSITE MODAL (Upload)
+════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-box" style="max-width:560px;">
+    <button class="modal-close" onclick="document.getElementById('uploadModal').classList.remove('open');document.body.style.overflow=''">✕</button>
+    <div style="padding:2rem;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.5rem;">Deploy New Website</h2>
+      <p style="color:#888;font-size:0.9rem;margin-bottom:2rem;">Upload your source code (.zip) and enter domain details.</p>
+
+      <form id="uploadForm" style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div>
+          <label class="form-label">Project / Website Name</label>
+          <input class="form-input" type="text" id="websiteName" placeholder="e.g. My E-Commerce Store" required/>
+        </div>
+        <div>
+          <label class="form-label">Domain Name</label>
+          <input class="form-input" type="text" id="domainName" placeholder="e.g. www.mystore.com" required/>
+        </div>
+        <div>
+          <label class="form-label">Environment</label>
+          <select class="form-input" required>
+            <option>Static HTML / CSS / JS</option>
+            <option>Node.js App</option>
+            <option>React / Vue / Vite Build</option>
+            <option>PHP / WordPress</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="form-label">Upload Source Code (.zip)</label>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="websiteZip" class="file-input-hidden" accept=".zip" required/>
+            <div class="upload-icon">📁</div>
+            <h4 style="font-weight:700;font-size:1.1rem;margin-bottom:0.25rem;">Drag & Drop your .zip file here</h4>
+            <p style="color:#666;font-size:0.85rem;">or click to browse from your computer</p>
+            <div id="selectedFileName" style="margin-top:1rem;color:#E4232C;font-weight:600;font-size:0.9rem;"></div>
+          </div>
+        </div>
+
+        <div id="uploadProgress" class="upload-progress-bar">
+          <div class="upload-progress-fill" id="uploadProgressBar"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="uploadWebsiteBtn" style="width:100%;justify-content:center;padding:1rem;margin-top:1rem;" disabled>
+          Upload & Deploy 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./dashboard.js"></script>
+<script type="module" src="./chatbot.js"></script>`n</body>
+</html>
+
